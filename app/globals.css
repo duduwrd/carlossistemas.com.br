@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Tokens — direção "dark tech-saúde" (v2, prospeccao/docs/site-brief) */
+/* Base verde-tinta escura · accent lima elétrico (só CTA + 1 palavra) */
+/* Creme = seções humanas e ponte para as demos. Petrol = accent claro */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-night: #0b1512;
+  --color-panel: #101d17;
+  --color-lime: #b8f04d;
+  --color-paper: #faf9f6;
+  --color-ink: #14231f;
+  --color-accent: #0e5a4a;
+  --color-sand: #e8e2d6;
+
+  /* Hero (Hero.dc.html) — verde-tinta neutro e creme mais quente que os
+     tokens base. Vive só no hero por ora; migrar as outras seções para cá
+     é o passo seguinte se a direção se confirmar. */
+  --color-hero-night: #0a0c0a;
+  --color-hero-panel: #0c0e0c;
+  --color-hero-paper: #f4f1e8;
+
+  --font-display: var(--font-space), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-jbmono), ui-monospace, monospace;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+
+  --radius-btn: 3px;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Grão de filme — materialidade em qualquer fundo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-night);
+}
+
+/* Seções claras (humanas): herdam o accent petrol via currentColor */
+.section-light {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.section-light ::selection {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+/* Microlabel técnica — MONO, herda a cor do contexto */
+.microlabel {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: color-mix(in srgb, currentColor 52%, transparent);
+}
+
+/* Botões — retangulares, raio mínimo */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn-primary {
+  background: var(--color-lime);
+  color: var(--color-night);
+  padding: 1rem 1.7rem;
+  font-size: 0.95rem;
+  font-family: var(--font-display);
+  box-shadow: 0 0 0 0 rgba(184, 240, 77, 0);
+}
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--color-lime) 85%, white);
+  box-shadow: 0 0 44px -8px rgba(184, 240, 77, 0.55);
+}
+.section-light .btn-primary {
+  background: var(--color-accent);
+  color: var(--color-paper);
+  box-shadow: none;
+}
+.section-light .btn-primary:hover {
+  background: color-mix(in srgb, var(--color-accent) 88%, var(--color-ink));
+}
+
+.btn-ghost {
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  color: inherit;
+  padding: 0.55rem 1rem;
+  font-size: 0.82rem;
+}
+.btn-ghost:hover {
+  border-color: currentColor;
+}
+
+/* Entradas em CSS puro — rodam no primeiro paint, sem depender de hidratação */
+@keyframes rise-line {
+  from {
+    transform: translateY(112%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.anim-rise {
+  animation: rise-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.anim-fade {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Faixa marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+
+/* Pulso do indicador "ao vivo" / "prévia grátis" */
+@keyframes blink-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+.blink-soft {
+  animation: blink-soft 1.8s ease-in-out infinite;
+}
+
+/* Respiro do glow atrás do objeto do hero */
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+.glow-breathe {
+  animation: glow-breathe 6s ease-in-out infinite;
+}
+
+/* Selo circular rotativo */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.badge-spin {
+  animation: spin-slow 22s linear infinite;
+}
+
+/* Deriva lenta — formas decorativas */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1.2deg);
+  }
+}
+.float-slow {
+  animation: float-slow 11s ease-in-out infinite;
+}
+@keyframes float-slower {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+.float-slower {
+  animation: float-slower 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
